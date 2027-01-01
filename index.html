@@ -258,10 +258,17 @@
             <span class="text-slate-300">|</span>
             <span>負債 <strong id="accSumLiab" class="text-exp">0</strong></span>
           </div>
-          <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
-            <input id="showZeroAcc" type="checkbox" class="rounded border-slate-300 text-orange-500 focus:ring-orange-400" />
-            <span>顯示零餘額帳戶</span>
-          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="dlAccTplBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">下載分類表範本</button>
+            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/70 text-xs font-medium transition">
+              <span>匯入分類表 CSV</span>
+              <input id="accMapCsvInput" type="file" accept=".csv,text/csv" class="hidden" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer select-none">
+              <input id="showZeroAcc" type="checkbox" class="rounded border-slate-300 text-orange-500 focus:ring-orange-400" />
+              <span>顯示零餘額帳戶</span>
+            </label>
+          </div>
         </div>
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
@@ -653,9 +660,9 @@
   </div>
 
   <script>
-    // Embedded latest data from 随手记Total20270101.csv & 帳戶群組對照表.xlsx
+    // Blank public template (no embedded user data or accounts)
     const EMBEDDED_DATA = {"meta": "", "fileName": "尚未上傳 CSV", "cats": [], "subs": [], "accs": [], "curs": ["TWD"], "txs": []};
-    const EMBEDDED_ACC_MAP = {"应收款项":["債權帳戶",""],"DeloitteCN":["虛擬帳戶","悠遊"],"開心卡":["虛擬帳戶","儲值"],"台新太陽":["虛擬帳戶","悠遊"],"永豐大戶":["虛擬帳戶","悠遊"],"iLeo":["金融帳戶","Internet"],"指數":["投資帳戶","股票"],"NewNew":["金融帳戶","Internet"],"合資":["投資帳戶","REITs"],"應付":["負債帳戶","應付帳款"],"新光-淳":["金融帳戶","Internet"],"玉山-新台幣":["金融帳戶","Internet"],"台新/Richart":["金融帳戶","Internet"],"個股":["投資帳戶","股票"],"現金":["現金帳戶",""],"Obank":["金融帳戶","Internet"],"REITs管理":["投資帳戶","REITs"],"大戶卡":["信用卡帳戶(負債)","永豐"],"Sport卡":["信用卡帳戶(負債)","永豐"],"聯邦/富邦":["信用卡帳戶(負債)",""],"Gogo":["信用卡帳戶(負債)","台新Card"],"i網購/遠銀":["信用卡帳戶(負債)",""],"Bankee":["金融帳戶","Internet"],"按摩卡":["虛擬帳戶","儲值"],"玉山-日幣":["金融帳戶","JPY"],"結清EUR":["現金帳戶","結清"],"大戶日幣":["金融帳戶","JPY"],"USDT":["金融帳戶","USD"],"臺銀":["金融帳戶","Internet"],"上海Cloud":["金融帳戶","Internet"],"合庫":["金融帳戶","Internet"],"DAWAY":["信用卡帳戶(負債)","永豐"],"華南SnY":["金融帳戶","Internet"],"Line":["金融帳戶","Internet"],"結清TWD":["現金帳戶","結清"],"國泰Cube":["信用卡帳戶(負債)",""],"Koko":["金融帳戶","Internet"],"郵局/中信":["金融帳戶","Internet"],"於晨":["投資帳戶","股票"],"債券":["投資帳戶","股票"],"应付款项-D":["負債帳戶","應付帳款"],"一銀悠遊":["虛擬帳戶","悠遊"],"遠銀快樂":["虛擬帳戶","悠遊"],"預付":["負債帳戶","應付帳款"],"永豐三井":["虛擬帳戶","悠遊"],"渣打-美元":["金融帳戶","USD"],"台中媽祖":["虛擬帳戶","悠遊"],"彰銀悠遊":["虛擬帳戶","悠遊"],"馬術課":["虛擬帳戶","儲值"],"新光悠遊":["虛擬帳戶","悠遊"],"Fubon-新台币":["金融帳戶","Internet"],"新興市場固定收益-美元月配":["投資帳戶","富蘭克林"],"Momo紅利":["虛擬帳戶","儲值"],"新光/星展":["信用卡帳戶(負債)",""],"遠銀C'Mest":["虛擬帳戶","悠遊"],"富邦J":["虛擬帳戶","悠遊"],"聯邦吉鶴":["虛擬帳戶","悠遊"],"彰銀/台中JCB":["信用卡帳戶(負債)",""],"玉山/匯豐":["信用卡帳戶(負債)",""],"未記獲利":["投資帳戶",""],"星展/渣打":["信用卡帳戶(負債)",""],"台中JCB":["虛擬帳戶","悠遊"],"華南悠遊":["虛擬帳戶","悠遊"],"昌隆上慶":["投資帳戶","REITs"],"MAX":["投資帳戶",""],"華南-美元":["金融帳戶","USD"],"預收":["負債帳戶","應付帳款"],"FT":["投資帳戶","海外投資"],"華南-ETN8":["投資帳戶",""],"iLeo卡":["信用卡帳戶(負債)",""],"將來":["金融帳戶","Internet"],"大戶悠遊":["虛擬帳戶","悠遊"],"玉山-美金":["金融帳戶","USD"],"玉山熊本":["虛擬帳戶","悠遊"],"日圓":["現金帳戶",""],"Suica":["金融帳戶","JPY"],"聯邦Mipass":["虛擬帳戶","靜止票證"],"Fubon-美元":["金融帳戶","USD"],"富邦複委託":["投資帳戶","海外投資"],"星展ipass":["虛擬帳戶","靜止票證"],"一銀ipass":["虛擬帳戶","靜止票證"],"美金":["現金帳戶",""],"Flygo iPass":["虛擬帳戶","靜止票證"],"香榭麗池":["投資帳戶","REITs"],"大戶-美元":["金融帳戶","USD"],"玉山-人民幣":["金融帳戶","CNY"],"結清CNY":["現金帳戶","結清"],"Koko iCash":["虛擬帳戶","靜止票證"],"豐森大境":["投資帳戶","REITs"],"永豐Green":["虛擬帳戶","悠遊"],"玉山-澳幣":["金融帳戶","AUD"],"Gogo悠遊":["虛擬帳戶","靜止票證"],"一銀icash":["虛擬帳戶","靜止票證"],"Cube iCash":["虛擬帳戶","靜止票證"],"渣打-五五升豐":["投資帳戶","儲蓄險"],"渣打-人民币":["金融帳戶","CNY"]};
+    const EMBEDDED_ACC_MAP = {};
 
     const CAT_ORDER = ['現金帳戶', '金融帳戶', '虛擬帳戶', '信用卡帳戶(負債)', '負債帳戶', '債權帳戶', '投資帳戶', '未分類'];
     const LIABILITY_CATS = new Set(['信用卡帳戶(負債)', '負債帳戶']);
@@ -923,14 +930,29 @@
         document.getElementById('bsNet').textContent = '0';
         document.getElementById('bsAssets').textContent = '0';
         document.getElementById('bsLiab').textContent = '0';
-        document.getElementById('fxStampHome').textContent = '已內建帳戶分類對照';
+        const mapCnt = Object.keys(accMap).length;
+        document.getElementById('fxStampHome').textContent = mapCnt ? `已載入 ${mapCnt} 筆帳戶分類` : '尚未匯入資料';
         document.getElementById('homeYearList').innerHTML = `
-          <div class="p-8 text-center space-y-3">
+          <div class="p-7 text-center space-y-3">
             <div class="text-3xl">📂</div>
-            <div class="text-sm font-bold text-slate-800">尚未載入任何隨手記 CSV 檔案</div>
-            <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">請點右上角「＋ 上傳 CSV」（電腦也可直接拖曳檔案進畫面）。已內建你的帳戶大分類與群組對照，上傳後只會在出現新帳戶時跳出分類視窗。</p>
+            <div class="text-sm font-bold text-slate-800">尚未載入隨手記 CSV 資料</div>
+            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+              建議先到「<strong>帳戶</strong>」頁下載分類表範本、填好並匯入 <strong>帳戶分類表 CSV</strong>，再點右上角「<strong>＋ 上傳 CSV</strong>」匯入隨手記檔案，就能免去逐一設定分類的步驟。<br/>
+              所有資料僅保存在你的裝置瀏覽器本機中，不會上傳至任何伺服器。
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" id="homeDlTplBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">下載分類表範本</button>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/70 text-xs font-semibold">
+                <span>匯入分類表 CSV</span>
+                <input id="homeAccMapCsvInput" type="file" accept=".csv,text/csv" class="hidden" />
+              </label>
+            </div>
           </div>
         `;
+        const hdl = document.getElementById('homeDlTplBtn');
+        if (hdl) hdl.addEventListener('click', downloadAccMapTemplate);
+        const hup = document.getElementById('homeAccMapCsvInput');
+        if (hup) hup.addEventListener('change', e => { handleAccMapCsvFile(e.target.files[0]); e.target.value = ''; });
         destroyChart('homeYearly');
         destroyChart('netWorth');
         document.getElementById('heatmapContainer').innerHTML = '<div class="py-6 text-center text-xs text-slate-400">上傳 CSV 後將自動產生熱力圖</div>';
@@ -2373,6 +2395,81 @@
       else finish();
     }
 
+    // ==================== Account Mapping CSV Import / Template ====================
+    function downloadAccMapTemplate() {
+      const sampleRows = [
+        ['# === 隨手記看板：帳戶分類表填寫說明（以 # 開頭的列會自動略過，可保留或刪除） ===', '', ''],
+        ['# 1. 账户（必填）：請填寫與隨手記匯出 CSV「账户」欄位完全一致的帳戶名稱（含大小寫、符號、繁簡體）。', '', ''],
+        ['# 2. 大分類（必填）：請從以下 7 個選項擇一填寫（繁簡體與全半形括號皆可辨識）：', '', ''],
+        ['#    現金帳戶 / 金融帳戶 / 虛擬帳戶 / 信用卡帳戶(負債) / 負債帳戶 / 債權帳戶 / 投資帳戶', '', ''],
+        ['# 3. 群組（選填）：若想把多個帳戶歸在同一群組底下折疊加總（如「台幣銀行」「信用卡」「台股」），請填入群組名；不需群組可留空。', '', ''],
+        ['# 4. 填寫完畢後存成 UTF-8 格式的 .csv 檔，再到網頁「主畫面」或「帳戶」點「匯入分類表 CSV」即可批次套用。', '', ''],
+        ['账户', '大分類', '群組'],
+        ['現金', '現金帳戶', ''],
+        ['銀行活存', '金融帳戶', '台幣銀行'],
+        ['美金存款', '金融帳戶', 'USD'],
+        ['悠遊卡', '虛擬帳戶', '電子票證'],
+        ['主力信用卡', '信用卡帳戶(負債)', '信用卡'],
+        ['借款/房貸', '負債帳戶', '長期負債'],
+        ['代墊應收款', '債權帳戶', ''],
+        ['股票投資', '投資帳戶', '台股']
+      ];
+      const csv = '\uFEFF' + sampleRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '帳戶分類表範本.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已下載「帳戶分類表範本.csv」');
+    }
+
+    async function handleAccMapCsvFile(file) {
+      if (!file) return;
+      const text = await file.text();
+      const parsed = parseCSV(text);
+      if (parsed.length < 2) { showToast('分類表 CSV 內容過少', '⚠️'); return; }
+      let hIdx = -1, iAcc = -1, iBig = -1, iGrp = -1;
+      for (let i = 0; i < parsed.length; i++) {
+        const first = ((parsed[i] && parsed[i][0]) || '').trim();
+        if (!first || first.startsWith('#')) continue;
+        const hdr = parsed[i].map(h => h.trim());
+        const col = (...names) => { for (const n of names) { const idx = hdr.indexOf(n); if (idx !== -1) return idx; } return -1; };
+        const a = col('账户', '帳戶', 'Account');
+        const b = col('大分類', '大分类', 'Category');
+        if (a !== -1 && b !== -1) {
+          hIdx = i; iAcc = a; iBig = b; iGrp = col('群組', '群组', 'Group');
+          break;
+        }
+      }
+      if (hIdx === -1) {
+        showToast('找不到「账户/帳戶」或「大分類」欄位，請使用範本格式', '⚠️');
+        return;
+      }
+      const VALID_CATS = new Set(['現金帳戶', '金融帳戶', '虛擬帳戶', '信用卡帳戶(負債)', '負債帳戶', '債權帳戶', '投資帳戶']);
+      let imported = 0;
+      for (let i = hIdx + 1; i < parsed.length; i++) {
+        const r = parsed[i];
+        if (!r || !r.length) continue;
+        const acc = (r[iAcc] || '').trim();
+        if (acc.startsWith('#')) continue;
+        let big = (r[iBig] || '').trim();
+        const grp = iGrp >= 0 ? (r[iGrp] || '').trim() : '';
+        if (!acc || !big) continue;
+        // Normalize full-width parentheses just in case
+        big = big.replace('（', '(').replace('）', ')').replace('现金账户', '現金帳戶').replace('金融账户', '金融帳戶').replace('虚拟账户', '虛擬帳戶').replace('信用卡账户(负债)', '信用卡帳戶(負債)').replace('负债账户', '負債帳戶').replace('债权账户', '債權帳戶').replace('投资账户', '投資帳戶');
+        accMap[acc] = [VALID_CATS.has(big) ? big : big, grp];
+        imported++;
+      }
+      if (!imported) { showToast('分類表中沒有有效資料', '⚠️'); return; }
+      await idbSet('accMap', accMap);
+      showToast(`已匯入 ${imported} 筆帳戶分類並記憶`);
+      renderCurrentView();
+    }
+
     // ==================== Event Listeners ====================
     document.querySelectorAll('.mob-nav, .desk-nav').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2408,6 +2505,8 @@
     document.getElementById('homeNextYr').addEventListener('click', () => { appState.homeYear++; renderHome(); });
 
     // Accounts controls
+    document.getElementById('dlAccTplBtn').addEventListener('click', downloadAccMapTemplate);
+    document.getElementById('accMapCsvInput').addEventListener('change', e => { handleAccMapCsvFile(e.target.files[0]); e.target.value = ''; });
     document.getElementById('showZeroAcc').addEventListener('change', e => { appState.showZeroAcc = e.target.checked; renderAccounts(); });
     document.getElementById('accSearch').addEventListener('input', e => { appState.accSearch = e.target.value; renderAccounts(); });
 
