@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>隨手記看板</title>
+  <meta name="apple-mobile-web-app-title" content="隨手記看板" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,7 +99,7 @@
         <button id="backBtn" class="hidden w-9 h-9 -ml-1 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 text-lg font-medium shrink-0" aria-label="返回">‹</button>
         <div id="brandDot" class="w-8 h-8 rounded-xl hero-grad text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">記</div>
         <div class="min-w-0">
-          <h1 id="headerTitle" class="text-[15px] sm:text-base font-bold text-slate-900 truncate leading-tight">隨手記財務看板</h1>
+          <h1 id="headerTitle" class="text-[15px] sm:text-base font-bold text-slate-900 truncate leading-tight">隨手記看板</h1>
           <p id="headerSub" class="text-[11px] text-slate-400 truncate leading-tight"></p>
         </div>
       </div>
@@ -874,7 +875,7 @@
       document.getElementById(`view-${view}`).classList.remove('hidden');
 
       const titles = {
-        home: '隨手記財務看板',
+        home: '隨手記看板',
         accounts: '帳戶',
         ledger: appState.ledgerCtx ? `${appState.ledgerCtx.value}` : '流水',
         categories: '類別',
