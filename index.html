@@ -66,6 +66,10 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     input, select, button { font-family: inherit; }
+    /* 防止 iPhone Safari 點擊小於 16px 的輸入框或下拉選單時自動放大畫面 */
+    @media (max-width: 1023px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
   </style>
 </head>
 <body class="antialiased">
